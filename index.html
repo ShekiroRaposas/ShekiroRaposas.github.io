@@ -375,7 +375,7 @@ footer{margin-top:56px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     head.after(bar);pick(1);
   }
   if($('.cert').length)ready();
-  else fetch('index (4).html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+  else fetch('index (4).html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
     var s=new DOMParser().parseFromString(t,'text/html').getElementById('certificates');document.getElementById('certificates').replaceWith(document.adoptNode(s));ready();watch();
   }).catch(function(){document.getElementById('cert-note').textContent='The certificates could not load. Please refresh the page.';});
   var v=document.getElementById('viewer'),big=document.getElementById('viewer-img');
