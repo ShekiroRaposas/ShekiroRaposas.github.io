@@ -151,6 +151,12 @@ canvas.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-e
 /* name always on one line */
 .title h1{flex-wrap:nowrap;white-space:nowrap;align-items:flex-end;font-size:min(38px,calc((100vw - 420px)/16.4))}
 @media (max-width:820px){.title h1{font-size:min(38px,calc((100vw - 44px)/16.4))}}
+
+/* line under the name */
+.role{font-weight:600;white-space:nowrap;font-size:min(17px,calc((100vw - 420px)/34))}
+.role .bar{white-space:pre}
+@media (max-width:820px){.role{font-size:min(16px,calc((100vw - 44px)/34))}}
+@media (max-width:480px){.role{font-size:14px}.role span{display:block}.role .bar{display:none}}
 </style>
 </head>
 <body>
@@ -168,13 +174,13 @@ canvas.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-e
   </div>
   <header class="title">
     <h1>SHEKIRO R. RAPOSAS, <span>MIS, LPT</span></h1>
-    <p class="role">Program Head, Computer Engineering, Lorma Colleges</p>
+    <p class="role"><span>COMPUTER ENGINEER</span><span class="bar"> | </span><span>MASTER IN INFORMATION SYSTEMS</span></p>
   </header>
 
   <main class="main">
   <section id="about">
     <h2>About</h2>
-    <p>Computer Engineer and academic leader with experience in higher education spanning program administration, instruction, research coordination, and community extension. I work with data analysis, dashboard development, and outcomes-based curriculum design, and with AI, IoT, cybersecurity, and cloud and big-data technologies. I have passed the Licensure Examination for Professional Teachers and am currently pursuing a Doctor of Information Technology.</p>
+    <p>I am a computer engineer, licensed professional teacher, and Master in Information Systems graduate working where technology and education meet. I teach programming, networking, and emerging technologies, and guide students through their capstone research. My own research applies data analysis and machine learning to crime prevention, phishing detection, and student performance, with two co-authored papers selected for Springer publication. Beyond the classroom, I train communities and government offices in productivity tools and cybersecurity. I am currently pursuing a Doctor of Information Technology.</p>
   </section>
 
   <section id="experience">
