@@ -5,208 +5,247 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHEKIRO R. RAPOSAS, MIS, LPT</title>
 <meta name="description" content="Portfolio of Shekiro R. Raposas, Computer Engineer and Program Head at Lorma Colleges.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Sora:wght@400..800&display=swap">
 <style>
-:root{--amber:#f4a91c;--coal:#2c2e33;--coal-2:#3b3e45;--ink:#24262b;--muted:#5f636c;--line:#dfe1e5;--paper:#fff;--desk:#e9eaec;--on-coal:#f3f3f1;--on-coal-2:#c3c6cc;color-scheme:light}
+:root{--bg:#18181b;--card:#222226;--card-2:#2b2b30;--line:#38383f;--ink:#f6f5f4;--soft:#b3b1b6;--fill:#cf4510;--hot:#ff7d42;--glow:255,110,50;--pad:clamp(20px,5.6vw,88px);color-scheme:dark}
+:root.green{--fill:#177a45;--hot:#4fd993;--glow:52,190,120}
 *{box-sizing:border-box}
-html{scroll-padding-top:68px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.6 Archivo,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto 40px;background:var(--paper);box-shadow:0 12px 40px rgba(36,38,43,.16)}
+html{scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h1,h2,.num,.what h3{font-family:Sora,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+#bar{position:fixed;z-index:20;top:0;left:0;height:3px;width:100%;background:var(--hot);transform-origin:0 0;transform:scaleX(0)}
 
-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:10px 32px;background:var(--paper);border-bottom:1px solid var(--line)}
-nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 0}
-nav a:hover{color:var(--ink);box-shadow:inset 0 -3px var(--amber)}
-nav .name{color:var(--ink);font-weight:700}
-nav .links{display:flex;flex-wrap:wrap;gap:0 18px}
+nav{position:fixed;z-index:10;inset:0 0 auto;height:66px;display:flex;align-items:center;gap:28px;padding:0 var(--pad);transition:background .3s}
+nav.solid{background:rgba(20,20,23,.96);box-shadow:0 1px 0 var(--line)}
+nav a{white-space:nowrap;font-size:15px}
+nav .name{font-family:Sora,Arial,sans-serif;font-weight:700;font-size:17px}
+nav .links{display:flex;gap:26px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{position:relative;display:flex;align-items:center;min-height:44px;color:var(--soft);transition:color .2s}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:2px;background:var(--hot);transform:scaleX(0);transform-origin:0 0;transition:transform .3s}
+nav .links a:hover,nav .links a.on{color:#fff}
+nav .links a:hover::after,nav .links a.on::after{transform:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;background:var(--card-2);transition:background .2s,transform .2s}
+.btn.hot{background:var(--fill)}
+.btn:hover{background:#fff;color:#18181b;transform:translateY(-2px)}
 
-.sheet{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-areas:"photo title" "side main";grid-template-rows:auto 1fr}
-.photo{grid-area:photo;background:linear-gradient(var(--amber) 50%,var(--coal) 50%);padding:36px 32px 12px}
-.photo img{display:block;width:184px;height:184px;border-radius:50%;object-fit:cover;border:6px solid var(--coal);background:#fff}
-.title{grid-area:title;display:grid;grid-template-rows:1fr 1fr}
-.title h1{background:var(--amber);padding:20px 40px 14px;display:flex;flex-wrap:wrap;gap:0 .3em;align-content:flex-end;font-size:clamp(26px,3.5vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.015em}
-.title h1 span{font-weight:500}
-.role{padding:14px 40px 0;font-size:18px;color:var(--muted)}
+.hero{position:relative;min-height:min(780px,100vh);display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 74% 42%,rgba(var(--glow),.34),rgba(var(--glow),.07) 34%,transparent 58%),linear-gradient(100deg,#141416,#1e1e22 70%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.portrait{position:absolute;right:max(-1vw,calc(50vw - 830px));bottom:0;width:min(57vw,calc(min(780px,100vh) - 76px),700px);transform:translate(var(--px,0),var(--py,0))}
+.portrait img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 86%,transparent)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,var(--bg))}
+.intro{position:relative;z-index:2;padding:96px var(--pad) 60px;width:100%}
+.intro::before{content:"";position:absolute;z-index:-1;left:0;top:-100vh;bottom:-100vh;width:70%;background:linear-gradient(90deg,rgba(20,20,22,.8) 55%,transparent)}
+h1{font-size:min(62px,calc((100vw - 2*var(--pad))/24));font-weight:800;line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
+h1 i{display:inline-block;font-style:normal}
+h1 span{font-weight:400;color:var(--hot)}
+.role{margin-top:16px;font-size:min(18px,2vw);font-weight:600;white-space:nowrap}
+.role .bar{white-space:pre;color:var(--hot)}
+.about{margin-top:22px;max-width:min(56ch,44vw);color:#d4d2d6}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 
-.side{grid-area:side;background:var(--coal);color:var(--on-coal);padding:0 32px 40px}
-.main{grid-area:main;padding:0 40px 32px}
-section h2{font-size:21px;font-weight:700;line-height:1.2;margin-bottom:16px}
-.main section,.side section{padding-top:32px}
-.side section h2{padding-bottom:10px;border-bottom:3px solid var(--amber)}
+main section,#contact{position:relative;padding:92px var(--pad) 0}
+.head{position:relative;margin-bottom:38px}
+h2{position:relative;font-size:clamp(31px,3.6vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.head::before{content:attr(data-t);position:absolute;left:-.06em;bottom:-.17em;font:800 clamp(62px,10.4vw,142px)/1 Sora,Arial,sans-serif;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #3b3b42;transform:translateX(var(--gx,0));pointer-events:none}
+main section{overflow:clip}
 
-/* timeline: amber marks on a rule */
-.main section{position:relative;padding-left:30px}
-.main section::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--line)}
-.main section h2{position:relative}
-.main section h2::before{content:"";position:absolute;left:-30px;top:1px;width:11px;height:24px;background:var(--amber)}
-.main .entry{position:relative}
-#experience .entry::before,#pds .entry::before{content:"";position:absolute;left:-29px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--paper)}
-#about p{max-width:68ch}
-.main .entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;padding:12px 0}
-.main .entry .when{grid-column:2;grid-row:1;font-size:14px;color:var(--muted);white-space:nowrap}
-.main .entry>div:last-child{grid-column:1;grid-row:1}
-.entry h3{font-size:16px;font-weight:650;line-height:1.4}
-.entry .org{color:var(--muted);font-size:14px}
-.entry ul{margin:6px 0 0;padding-left:18px}
-.entry li{margin-top:3px}
-.entry li::marker{color:var(--amber)}
-section h2+.entry{padding-top:0}
-ol.research{margin:0;padding-left:22px;display:grid;gap:10px;max-width:68ch}
-ol.research li::marker{font-weight:700}
-ol.research span{color:var(--muted);font-size:14px}
+.what{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:64px!important}
+.what article{position:relative;padding:38px 34px 40px;border-radius:8px;background:var(--card);transition:background .35s,transform .35s,color .35s;color:var(--soft)}
+.what article.up{background:var(--fill);transform:translateY(-10px);color:#fff}
+.what svg{display:block;width:42px;height:42px;fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.what .up svg{stroke:#fff}
+.what h3{margin:26px 0 10px;font-size:20px;font-weight:700;color:#fff}
 
-.side .entry{padding:9px 0}
-.side section h2+.entry{padding-top:0}
-.side .entry .when{font-size:13px;color:var(--amber)}
-.side .entry h3{font-size:15px}
-.side .entry .org{color:var(--on-coal-2);font-size:13.5px;line-height:1.5}
-.skills{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.skills li{padding-left:18px;position:relative}
-.skills li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;background:var(--amber)}
-.contact{display:grid;gap:12px}
-.contact .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:14px}
-.contact .label{grid-column:1;grid-row:1;font-size:13px;color:var(--amber)}
-.contact .row>span:not(.label){grid-column:1/-1;grid-row:2}
-.contact .copy{grid-column:2;grid-row:1}
-.contact .val{user-select:all;overflow-wrap:anywhere}
-.copy{font:inherit;font-size:12px;background:var(--coal-2);color:var(--on-coal);border:0;padding:4px 9px;border-radius:3px;cursor:pointer}
-.copy:hover{background:var(--amber);color:var(--ink)}
+.nums{margin:44px var(--pad) 0;padding:0;border-radius:8px;background:var(--card);display:grid;grid-template-columns:repeat(4,1fr);list-style:none}
+.nums a{display:block;padding:34px 12px;text-align:center;color:var(--soft);border-radius:8px;transition:background .2s}
+.nums a:hover{background:var(--card-2);color:#fff}
+.num{display:block;font-size:clamp(34px,4vw,50px);font-weight:700;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
 
-.note{color:var(--muted);font-size:14px;margin-bottom:10px}
-details.pds{border-top:1px solid var(--line)}
-details.pds:last-child{border-bottom:1px solid var(--line)}
-details.pds summary{cursor:pointer;padding:12px 0;font-weight:650}
-details.pds summary::marker{color:var(--amber)}
-details.pds summary:hover{background:#faf6ec}
+.entry h3{font-size:18px;font-weight:650;line-height:1.35}
+.when{color:var(--hot);font-size:15px;font-weight:600}
+.org{color:var(--soft);font-size:15px}
+.entry ul{margin-top:8px;padding-left:18px;color:#d4d2d6}
+.entry li::marker{color:var(--hot)}
+#experience .body{position:relative;display:grid;gap:16px;padding-left:36px;max-width:1020px}
+#experience .body::before,#experience .body::after{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line)}
+#experience .body::after{background:var(--hot);transform-origin:0 0;transform:scaleY(var(--p,0));box-shadow:0 0 14px rgba(var(--glow),.8)}
+#experience .entry{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 24px;padding:24px 28px;border-radius:8px;background:var(--card)}
+#experience .entry::before{content:"";position:absolute;z-index:1;left:-37px;top:30px;width:16px;height:16px;border-radius:50%;border:4px solid var(--hot);background:var(--bg)}
+.research{list-style:none;counter-reset:r}
+.research li{position:relative;padding:22px 0;border-top:1px solid var(--line);font-size:clamp(18px,1.7vw,22px);font-weight:600;line-height:1.4;transition:padding .3s,color .3s}
+.research li:last-child{border-bottom:1px solid var(--line)}
+.research li:hover{padding-left:20px;color:var(--hot)}
+.research li::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:4px;background:var(--hot);transform:scaleY(0);transition:transform .3s}
+.research li:hover::before{transform:none}
+.research span{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.about b{color:var(--hot);font-weight:650}
+.research li.key{margin-bottom:16px;padding:26px 30px 28px;border:0;border-left:4px solid var(--hot);border-radius:0 8px 8px 0;background:linear-gradient(90deg,rgba(var(--glow),.17),var(--card) 62%)}
+.research li.key::before{display:none}.research li.key:hover{padding-left:40px;color:#fff}
+.scopus{display:flex;align-items:center;gap:8px;width:max-content;margin-bottom:12px;padding:6px 14px 6px 10px;border-radius:5px;background:var(--fill);color:#fff;font-size:15px;font-weight:700;line-height:1.3}
+.scopus svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.two section+section{padding-left:0}
+.two .head::before{font-size:clamp(62px,6.6vw,96px)}
+.two .entry{padding:18px 0;border-top:1px solid var(--line)}
+.skills{list-style:none;display:flex;flex-wrap:wrap;gap:12px}
+.skills li{padding:11px 20px;border-radius:6px;background:var(--card);font-weight:500;transition:background .2s,transform .2s}
+.skills li:hover{background:var(--fill);transform:translateY(-3px)}
+.note{color:var(--soft);margin-bottom:16px}
+details.pds{margin-bottom:12px;border-radius:8px;background:var(--card);padding:0 26px}
+summary{cursor:pointer;padding:18px 0;font-size:18px;font-weight:650}
+summary::marker{color:var(--hot)}summary:hover{color:var(--hot)}
+details .entry{display:grid;grid-template-columns:140px minmax(0,1fr);gap:0 20px;padding:12px 0;border-top:1px solid var(--line)}
+details .entry h3{font-size:16px}
 
-#certificates{border-top:8px solid var(--amber);padding:32px 40px 40px}
-h3.group{font-size:16px;font-weight:650;margin:28px 0 12px}
-.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 18px}
-.cert{margin:0;display:grid;gap:8px;align-content:start}
-.thumb{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;overflow:hidden}
-.thumb:hover{border-color:var(--coal);box-shadow:0 0 0 3px var(--amber)}
-.thumb img{display:block;width:100%;height:auto;aspect-ratio:1.414/1;object-fit:cover;object-position:center top}
-.cert figcaption{font-size:13.5px;line-height:1.45;display:grid;gap:2px}
-.cert figcaption strong{font-weight:650}
-.cert figcaption span{color:var(--muted);font-size:13px}
-dialog.viewer{border:0;padding:0;max-width:min(1000px,94vw);max-height:92vh;background:var(--paper);color:var(--ink);overflow:hidden}
-dialog.viewer::backdrop{background:rgba(36,38,43,.75)}
-dialog.viewer img{display:block;max-width:100%;max-height:82vh;height:auto;margin:0 auto}
-dialog.viewer .bar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;border-top:4px solid var(--amber);font-size:14px}
-dialog.viewer button{font:inherit;background:var(--coal);color:#fff;border:0;border-radius:3px;padding:6px 16px;cursor:pointer}
-footer{padding:18px 40px;background:var(--coal);color:var(--on-coal-2);font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.tabs button,.copy,.viewer button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s}
+.tabs button:hover,.copy:hover{background:var(--card-2)}
+.tabs button[aria-pressed=true],.viewer button{background:var(--fill);color:#fff}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 24px}
+.certs[hidden],h3.group{display:none}
+.cert{margin:0}
+.thumb{position:relative;display:block;width:100%;padding:0;border:0;border-radius:8px;background:#000;cursor:zoom-in;overflow:hidden}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:1.414/1;object-fit:cover;object-position:top;opacity:.78;transition:opacity .3s,transform .5s}
+.thumb::after{content:"+";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--fill);color:#fff;font:400 32px/50px Arial,sans-serif;transform:scale(0);transition:transform .25s}
+.thumb:hover img,.thumb:focus-visible img{opacity:1;transform:scale(1.06)}
+.thumb:hover::after,.thumb:focus-visible::after{transform:none}
+.cert figcaption{margin-top:12px;font-size:15px;line-height:1.45}
+.cert strong{display:block;font-weight:650}.cert figcaption span{display:block;margin-top:3px;font-size:14px;color:var(--soft)}
+dialog.viewer{border:0;padding:0;max-width:min(1000px,94vw);max-height:92vh;overflow:hidden;background:var(--card);color:var(--ink);border-radius:8px}
+dialog.viewer::backdrop{background:rgba(8,8,10,.88)}
+dialog.viewer img{display:block;max-width:100%;max-height:80vh;margin:0 auto}
+.viewer .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 14px}
 
-@media (max-width:820px){
-  html{scroll-padding-top:20px}
-  .wrap{margin-bottom:0}
-  nav{position:static;padding:10px 20px}
-  .sheet{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "title" "main" "side";grid-template-rows:none}
-  .photo{background:linear-gradient(var(--coal) 50%,var(--amber) 50%);padding:24px 20px 0}
-  .photo img{width:140px;height:140px}
-  .title{display:block;background:var(--amber);padding:14px 20px 20px}
-  .title h1{padding:0}
-  .role{padding:6px 0 0;color:var(--ink);font-size:16px}
-  .main{padding:0 20px 32px}
-  .side{padding:0 20px 36px}
-  #certificates{padding:28px 20px 36px}
-  .certs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-  footer{padding:18px 20px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.contact .row{padding:26px 28px;border-radius:8px;background:var(--card)}
+.contact .label{display:block;color:var(--hot);font-weight:600;font-size:15px}
+.contact .val,.contact .row>span:last-child{display:block;font-size:17px;overflow-wrap:anywhere}
+.copy{margin-top:14px;background:var(--card-2)}.copy:hover{background:var(--fill)}
+footer{margin-top:56px;padding:24px 0 34px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+
+@media (max-width:1180px){nav .talk{display:none}nav .links{margin-right:0}}
+@media (max-width:980px){nav{height:auto;display:block;padding-top:12px;background:rgba(20,20,23,.96)}nav .links{gap:22px;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}html{scroll-padding-top:84px}.two{display:block}.two section+section{padding-left:var(--pad)}}
+@media (max-width:760px){
+  .hero{display:block;min-height:0;padding-top:82px;background:radial-gradient(circle at 50% 230px,rgba(var(--glow),.36),rgba(var(--glow),.06) 210px,transparent 330px),#161618}
+  .portrait{position:relative;right:auto;width:min(100%,460px);margin:0 auto;transform:none}
+  .portrait::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(transparent,#17171a 88%)}
+  .intro{margin-top:-74px;padding:0 var(--pad) 10px}.intro::before,.hero::after{display:none}
+  h1{font-size:min(46px,calc((100vw - 2*var(--pad))/16.4))}
+  .role{font-size:min(17px,calc((100vw - 2*var(--pad))/31))}.about{max-width:none}
+  main section,#contact{padding-top:68px}.head{margin-bottom:26px}.head::before{font-size:19vw!important}
+  .what{grid-template-columns:1fr;gap:14px}.what article{padding:28px 26px}.what article.up{transform:none}
+  .nums{grid-template-columns:1fr 1fr}.nums a{padding:24px 8px}
+  #experience .body{padding-left:28px}#experience .entry{grid-template-columns:1fr;padding:20px}#experience .entry::before{left:-29px;top:24px}
+  .research li.key{padding:20px 18px 22px}
+  details.pds{padding:0 18px}details .entry{display:block}
+  .certs{grid-template-columns:1fr 1fr;gap:22px 14px}.cert figcaption{font-size:14px}
 }
-@media (max-width:520px){
-  .main .entry{grid-template-columns:1fr}
-  .main .entry .when,.main .entry>div:last-child{grid-column:1;grid-row:auto}
-}
-/* green theme */
-:root{--amber:#1b7f4b;--coal:#17352a;--coal-2:#275242;--on-coal-2:#bfd2c8;--mint:#8fdcae}
-.title h1{color:#fff}
-.side .entry .when,.contact .label{color:var(--mint)}
-.side section h2{border-color:var(--mint)}
-.skills li::before{background:var(--mint)}
-.copy:hover{background:var(--mint)}
-.side :focus-visible{outline-color:var(--mint)}
-details.pds summary:hover{background:#edf6f0}
-@media (max-width:820px){.role{color:#fff}}
-
-/* effects */
-.title,.photo{position:relative;overflow:hidden}
-.title h1,.photo{isolation:isolate;position:relative}
-.role{position:relative}
-canvas.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.photo img{transition:transform .4s}
-.photo img:hover{transform:scale(1.05)}
-.main section::after{content:"";position:absolute;left:4px;top:0;width:3px;height:var(--p,0%);background:var(--amber)}
-.main section h2::before,.main .entry::before{z-index:1}
-.thumb img{transition:transform .4s}
-.thumb:hover img{transform:scale(1.06)}
-@media (max-width:820px){.title h1 canvas.net{inset:-14px -20px -80px;width:calc(100% + 40px);height:calc(100% + 94px)}}
+@media (max-width:480px){.role{font-size:15px}.role span{display:block}.role .bar{display:none}}
 @media screen and (prefers-reduced-motion:no-preference){
-  .photo img{animation:ring 3s ease-out infinite}
-  .fx .rise{opacity:0;transform:translateY(22px)}
-  .fx .rise.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
+  html{scroll-behavior:smooth}
+  .portrait{transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+  .portrait img{animation:arrive 1.1s cubic-bezier(.2,.7,.2,1) both}
+  h1 i{animation:letter .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*28ms + .15s)}
+  .fx .rise{opacity:0;transform:translateY(34px)}
+  .fx .rise.in{animation:up .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms);opacity:1;transform:none}
 }
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(143,220,174,.65)}70%,100%{box-shadow:0 0 0 20px rgba(143,220,174,0)}}
-
-/* name always on one line */
-.title h1{flex-wrap:nowrap;white-space:nowrap;align-items:flex-end;font-size:min(38px,calc((100vw - 420px)/16.4))}
-@media (max-width:820px){.title h1{font-size:min(38px,calc((100vw - 44px)/16.4))}}
-
-/* line under the name */
-.role{font-weight:600;white-space:nowrap;font-size:min(17px,calc((100vw - 420px)/34))}
-.role .bar{white-space:pre}
-@media (max-width:820px){.role{font-size:min(16px,calc((100vw - 44px)/34))}}
-@media (max-width:480px){.role{font-size:14px}.role span{display:block}.role .bar{display:none}}
-.contact .val{font-size:13.5px;letter-spacing:-.01em}
+@keyframes arrive{from{opacity:0;transform:translateX(60px)}}
+@keyframes letter{from{opacity:0;transform:translateY(.7em)}}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <nav aria-label="Sections">
-    <a class="name" href="#top">S.R. Raposas</a>
-    <div class="links">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#education">Education</a><a href="#eligibility">Eligibility</a><a href="#pds">PDS</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
-    </div>
-  </nav>
+<body id="top">
+<div id="bar"></div>
+<nav aria-label="Sections">
+  <a class="name" href="#top">S.R. Raposas</a>
+  <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#eligibility">Eligibility</a><a href="#education">Education</a><a href="#pds">PDS</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div>
+  <a class="btn hot talk" href="mailto:shekiro.raposas16001@gmail.com">Email me</a>
+</nav>
 
-  <div class="sheet" id="top">
-  <div class="photo">
-    <img src="photo.jpg" alt="Portrait of Shekiro R. Raposas" width="480" height="480">
-  </div>
-  <header class="title">
+<header class="hero" id="about">
+  <canvas aria-hidden="true"></canvas>
+  <div class="portrait"><img src="portrait-dark.webp" alt="Portrait of Shekiro R. Raposas" width="600" height="600"></div>
+  <div class="intro">
     <h1>SHEKIRO R. RAPOSAS, <span>MIS, LPT</span></h1>
     <p class="role"><span>COMPUTER ENGINEER</span><span class="bar"> | </span><span>MASTER IN INFORMATION SYSTEMS</span></p>
-  </header>
+    <p class="about">I am a computer engineer, licensed professional teacher, and Master in Information Systems graduate working where technology and education meet. I teach programming, networking, and emerging technologies, and guide students through their capstone research. My own research applies data analysis and machine learning to crime prevention, phishing detection, and student performance, with two co-authored papers selected for a <b>Scopus-indexed</b> Springer series. Beyond the classroom, I train communities and government offices in productivity tools and cybersecurity. I am currently pursuing a Doctor of Information Technology.</p>
+    <div class="go"><a class="btn hot" href="mailto:shekiro.raposas16001@gmail.com">Email me</a><a class="btn" href="#certificates">See certificates</a></div>
+  </div>
+</header>
 
-  <main class="main">
-  <section id="about">
-    <h2>About</h2>
-    <p>I am a computer engineer, licensed professional teacher, and Master in Information Systems graduate working where technology and education meet. I teach programming, networking, and emerging technologies, and guide students through their capstone research. My own research applies data analysis and machine learning to crime prevention, phishing detection, and student performance, with two co-authored papers selected for Springer publication. Beyond the classroom, I train communities and government offices in productivity tools and cybersecurity. I am currently pursuing a Doctor of Information Technology.</p>
+<main>
+  <section class="what" aria-label="What I do">
+    <article class="up"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 15 21 6l18 9-18 9zM10 19v10c6 6 16 6 22 0V19M39 15v12"/></svg><h3>Teaching</h3><p>Programming, networking, and emerging technologies for engineering and IT students.</p></article>
+    <article><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M4 38h34M9 31v-9M17 31V17M25 31v-7M33 31V11M7 13l9-7 9 7 10-9"/></svg><h3>Research</h3><p>Data analysis and machine learning for crime prevention, phishing detection, and student performance.</p></article>
+    <article><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 17v8h7l17 8V9L12 17zM12 25l3 11h5l-3-9M34 16c3 3 3 7 0 10"/></svg><h3>Training and speaking</h3><p>Productivity tools and cybersecurity sessions for communities and government offices.</p></article>
   </section>
-
+  <ul class="nums">
+    <li><a href="#certificates"><span class="num">54</span>Certificates</a></li>
+    <li><a href="#pds"><span class="num">32</span>Trainings and seminars</a></li>
+    <li><a href="#pds"><span class="num">11</span>Community activities</a></li>
+    <li><a href="#research"><span class="num">5</span>Research projects</a></li>
+  </ul>
   <section id="experience">
-    <h2>Experience</h2>
+    <div class="head" data-t="Experience"><h2>Experience</h2></div>
+    <div class="body">
     <div class="entry"><div class="when">Nov 2025 &ndash; Present</div><div><h3>Program Head, Computer Engineering</h3><div class="org">Lorma Colleges</div><ul><li>Lead program-level planning, curriculum development, and quality assurance aligned with CHED standards.</li><li>Supervise and mentor faculty, coordinate course offerings, and monitor student academic outcomes.</li></ul></div></div>
     <div class="entry"><div class="when">July 2023 &ndash; Present</div><div><h3>Computer Engineering Instructor</h3><div class="org">Lorma Colleges</div><ul><li>Design and deliver undergraduate courses in Computer Engineering and IT, covering programming, networking, and emerging technologies.</li><li>Develop outcomes-based instructional materials; advise students on capstone research and career planning.</li></ul></div></div>
     <div class="entry"><div class="when">July 2025 &ndash; Present</div><div><h3>Visiting Professor (Adjunct)</h3><div class="org">Metro Business College</div><ul><li>Handle courses in the Bachelor of Science in Computer Science program.</li></ul></div></div>
     <div class="entry"><div class="when">2025</div><div><h3>Research Coordinator, CCSE</h3><div class="org">Lorma Colleges</div><ul><li>Coordinated college-wide research and its dissemination through conference presentation and publication.</li></ul></div></div>
     <div class="entry"><div class="when">2024 &ndash; 2025</div><div><h3>Extension Coordinator, CCSE</h3><div class="org">Lorma Colleges</div><ul><li>Planned community extension programs and worked with partner communities and institutional stakeholders.</li></ul></div></div>
     <div class="entry"><div class="when">2023</div><div><h3>SBO Adviser, CCSE</h3><div class="org">Lorma Colleges</div><ul><li>Advised the student body organization on student-led events and leadership development.</li></ul></div></div>
+    </div>
   </section>
 
   <section id="research">
-    <h2>Research</h2>
+    <div class="head" data-t="Research"><h2>Research</h2></div>
+    <div class="body">
     <ol class="research">
+      <li class="key"><b class="scopus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5"/></svg>Scopus-indexed</b>Cluster-Based Analysis of Student Academic Performance <span>Presented at MCT4SD 2025. Selected for Springer publication, Lecture Notes in Networks and Systems.</span></li>
+      <li class="key"><b class="scopus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5"/></svg>Scopus-indexed</b>Longitudinal Analysis of Learner Satisfaction (2018&ndash;2025) <span>Presented at MCT4SD 2025. Selected for Springer publication, Lecture Notes in Networks and Systems.</span></li>
       <li>A Machine Learning-Based Decision Support System for Crime Prevention in Ilocos Sur</li>
       <li>Phishing Domain Detection Using URL Feature Analysis and ML Classification</li>
-      <li>Cluster-Based Analysis of Student Academic Performance <span>&mdash; presented at MCT4SD 2025; selected for Springer publication</span></li>
-      <li>Longitudinal Analysis of Learner Satisfaction (2018&ndash;2025) <span>&mdash; MCT4SD 2025; selected for Springer publication</span></li>
-      <li>Arduino-Based Smart Turmeric Processing System <span>&mdash; presented at ICMSS 2023</span></li>
+      <li>Arduino-Based Smart Turmeric Processing System <span>Presented at ICMSS 2023</span></li>
     </ol>
+    </div>
+  </section>
+
+  <div class="two">
+  <section id="eligibility">
+    <div class="head" data-t="Eligibility"><h2>Eligibility</h2></div>
+    <div class="body">
+    <div class="entry"><div class="when">September 2026</div><div><h3>Licensure Examination for Professional Teachers (LET)</h3><div class="org">RA 1080 &middot; Professional Regulation Commission</div></div></div>
+    <div class="entry"><div class="when">November 2025</div><div><h3>Scientific and Technological Specialist Eligibility (PD No. 997)</h3><div class="org">Civil Service Commission Regional Office I</div></div></div>
+    </div>
+  </section>
+  <section id="education">
+    <div class="head" data-t="Education"><h2>Education</h2></div>
+    <div class="body">
+    <div class="entry"><div class="when">2025 &ndash; Present</div><div><h3>Doctor of Information Technology</h3><div class="org">Don Mariano Marcos Memorial State University &middot; 30 units earned</div></div></div>
+    <div class="entry"><div class="when">2023 &ndash; 2025</div><div><h3>Master in Information Systems</h3><div class="org">Lorma Colleges</div></div></div>
+    <div class="entry"><div class="when">2025</div><div><h3>Teacher Certificate Program (30 units)</h3><div class="org">Iqra Development Academy</div></div></div>
+    <div class="entry"><div class="when">2019 &ndash; 2023</div><div><h3>BS Computer Engineering</h3><div class="org">Lorma Colleges</div></div></div>
+    <div class="entry"><div class="when">2017 &ndash; 2019</div><div><h3>Senior High School, Humanities and Social Sciences</h3><div class="org">Don Mariano Marcos Memorial State University &middot; With Honors</div></div></div>
+    <div class="entry"><div class="when">2013 &ndash; 2017</div><div><h3>Junior High School</h3><div class="org">Northern Philippines College for Maritime, Science and Technology &middot; With Honors</div></div></div>
+    </div>
+  </section>
+  </div>
+  <section id="skills">
+    <div class="head" data-t="Competencies"><h2>Competencies</h2></div>
+    <div class="body">
+    <ul class="skills">
+      <li>Academic Program Leadership</li><li>Curriculum &amp; Outcomes-Based Design</li><li>Research Coordination</li><li>Data Analysis &amp; Dashboards</li><li>AI &amp; Machine Learning</li><li>IoT &amp; Embedded Systems</li><li>Cybersecurity Fundamentals</li><li>Big Data (MySQL) &amp; Cloud</li><li>Community Extension</li><li>Student Mentorship</li><li>Python</li><li>Productivity Tools</li>
+    </ul>
+    </div>
   </section>
 
   <section id="pds">
-    <h2>Personal Data Sheet</h2>
+    <div class="head" data-t="PDS"><h2>Personal Data Sheet</h2></div>
+    <div class="body">
     <p class="note">Professional details from my PDS (CS Form No. 212). Tap a heading to open it.</p>
     <details class="pds">
       <summary>Learning and Development (32)</summary>
@@ -271,129 +310,98 @@ canvas.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-e
       <div class="entry"><div class="when">2023</div><div><h3>Best in Computer Engineering Practicum</h3><div class="org">Lorma Colleges</div></div></div>
       <div class="entry"><div class="when">2023</div><div><h3>CHED Tulong Dunong Grantee</h3><div class="org">Lorma Colleges</div></div></div>
     </details>
-  </section>
-  </main>
-
-  <aside class="side" aria-label="Contact, eligibility, education and competencies">
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="contact">
-      <div class="row"><span class="label">Email</span><span class="val">shekiro.raposas16001@gmail.com</span><button class="copy" id="copy-email" data-copy="shekiro.raposas16001@gmail.com">Copy</button></div>
-      <div class="row"><span class="label">Alternative email</span><span class="val">shekiroresurreccionraposas@gmail.com</span><button class="copy" id="copy-email-2" data-copy="shekiroresurreccionraposas@gmail.com">Copy</button></div>
-      <div class="row"><span class="label">Phone</span><span class="val">+63 992 281 4030</span><button class="copy" id="copy-phone" data-copy="+639922814030">Copy</button></div>
-      <div class="row"><span class="label">Location</span><span>San Fernando City, La Union, Philippines</span></div>
     </div>
   </section>
-
-  <section id="eligibility">
-    <h2>Eligibility</h2>
-    <div class="entry"><div class="when">September 2026</div><div><h3>Licensure Examination for Professional Teachers (LET)</h3><div class="org">RA 1080 &middot; Professional Regulation Commission</div></div></div>
-    <div class="entry"><div class="when">November 2025</div><div><h3>Scientific and Technological Specialist Eligibility (PD No. 997)</h3><div class="org">Civil Service Commission Regional Office I</div></div></div>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-    <div class="entry"><div class="when">2025 &ndash; Present</div><div><h3>Doctor of Information Technology</h3><div class="org">Don Mariano Marcos Memorial State University &middot; 30 units earned</div></div></div>
-    <div class="entry"><div class="when">2023 &ndash; 2025</div><div><h3>Master in Information Systems</h3><div class="org">Lorma Colleges</div></div></div>
-    <div class="entry"><div class="when">2025</div><div><h3>Teacher Certificate Program (30 units)</h3><div class="org">Iqra Development Academy</div></div></div>
-    <div class="entry"><div class="when">2019 &ndash; 2023</div><div><h3>BS Computer Engineering</h3><div class="org">Lorma Colleges</div></div></div>
-    <div class="entry"><div class="when">2017 &ndash; 2019</div><div><h3>Senior High School, Humanities and Social Sciences</h3><div class="org">Don Mariano Marcos Memorial State University &middot; With Honors</div></div></div>
-    <div class="entry"><div class="when">2013 &ndash; 2017</div><div><h3>Junior High School</h3><div class="org">Northern Philippines College for Maritime, Science and Technology &middot; With Honors</div></div></div>
-  </section>
-
-  <section id="skills">
-    <h2>Competencies</h2>
-    <ul class="skills">
-      <li>Academic Program Leadership</li><li>Curriculum &amp; Outcomes-Based Design</li><li>Research Coordination</li><li>Data Analysis &amp; Dashboards</li><li>AI &amp; Machine Learning</li><li>IoT &amp; Embedded Systems</li><li>Cybersecurity Fundamentals</li><li>Big Data (MySQL) &amp; Cloud</li><li>Community Extension</li><li>Student Mentorship</li><li>Python</li><li>Productivity Tools</li>
-    </ul>
-  </section>
-  </aside>
-  </div>
 
   <section id="certificates">
     <h2>Certificates</h2>
     <p id="cert-note">Loading certificates&hellip;</p>
   </section>
+</main>
 
+<section id="contact">
+  <div class="head" data-t="Contact"><h2>Contact</h2></div>
+  <div class="contact">
+      <div class="row"><span class="label">Email</span><span class="val">shekiro.raposas16001@gmail.com</span><button class="copy" id="copy-email" data-copy="shekiro.raposas16001@gmail.com">Copy</button></div>
+      <div class="row"><span class="label">Alternative email</span><span class="val">shekiroresurreccionraposas@gmail.com</span><button class="copy" id="copy-email-2" data-copy="shekiroresurreccionraposas@gmail.com">Copy</button></div>
+      <div class="row"><span class="label">Phone</span><span class="val">+63 992 281 4030</span><button class="copy" id="copy-phone" data-copy="+639922814030">Copy</button></div>
+      <div class="row"><span class="label">Location</span><span>San Fernando City, La Union, Philippines</span></div>
+    </div>
   <footer>&copy; 2026 Shekiro R. Raposas</footer>
-</div>
+</section>
 
 <dialog class="viewer" id="viewer"><img id="viewer-img" alt=""><div class="bar"><span id="viewer-cap"></span><button type="button" id="viewer-close">Close</button></div></dialog>
 
 <script>
 (function(){
-  /* certificates come from index (4).html */
-  fetch('index (4).html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
-    var c=new DOMParser().parseFromString(t,'text/html').getElementById('certificates');
-    document.getElementById('certificates').replaceWith(document.adoptNode(c));
+  var $=function(s,b){return Array.prototype.slice.call((b||document).querySelectorAll(s));},root=document.documentElement;
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* the name arrives letter by letter (screen readers still get the whole name) */
+  var h=$('h1')[0],n=0;h.setAttribute('aria-label',h.textContent);
+  (function split(node){Array.prototype.slice.call(node.childNodes).forEach(function(c){
+    if(c.nodeType===1)return split(c);
+    var f=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){if(ch===' '){f.appendChild(document.createTextNode(' '));return;}var i=document.createElement('i');i.textContent=ch;i.setAttribute('aria-hidden','true');i.style.setProperty('--i',n++);f.appendChild(i);});
+    node.replaceChild(f,c);});})(h);
+
+  /* moving network behind the portrait; it reaches for the mouse */
+  var hero=$('.hero')[0],c=$('canvas',hero)[0],x=c.getContext('2d'),W,H,P=[],m={x:-999,y:-999},seen=true,run=false,w0=0;
+  function size(){var d=Math.min(devicePixelRatio||1,2);W=c.offsetWidth;H=c.offsetHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    P=[];for(var k=Math.min(80,Math.round(W*H/13000));k--;)P.push({x:Math.random()*W,y:Math.random()*H,a:(Math.random()-.5)*.45,b:(Math.random()-.5)*.45});draw();}
+  function line(p,q,r,s){var d=Math.hypot(p.x-q.x,p.y-q.y);if(d<r){x.globalAlpha=s*(1-d/r);x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}
+  function draw(){x.clearRect(0,0,W,H);x.strokeStyle=x.fillStyle=getComputedStyle(root).getPropertyValue('--hot');
+    P.forEach(function(p,i){for(var k=i+1;k<P.length;k++)line(p,P[k],130,.28);line(p,m,190,.8);x.globalAlpha=.55;x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();});}
+  function step(){if(!seen||document.hidden){run=false;return;}P.forEach(function(p){p.x+=p.a;p.y+=p.b;if(p.x<0||p.x>W)p.a*=-1;if(p.y<0||p.y>H)p.b*=-1;});draw();requestAnimationFrame(step);}
+  function go(){if(!calm&&!run){run=true;requestAnimationFrame(step);}}
+  size();go();w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0){w0=innerWidth;size();}});document.addEventListener('visibilitychange',go);
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen)go();}).observe(hero);
+  hero.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=hero.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;
+    if(!calm){hero.style.setProperty('--px',(m.x/r.width-.5)*-26+'px');hero.style.setProperty('--py',Math.max(0,(m.y/r.height-.5)*14)+'px');}});
+  hero.addEventListener('pointerleave',function(){m.x=m.y=-999;});
+
+  /* the highlighted card follows the pointer */
+  var cards=$('.what article');cards.forEach(function(a){a.addEventListener('pointerenter',function(){cards.forEach(function(b){b.classList.toggle('up',a===b);});});});
+
+  /* certificates: loaded from index (4).html, then sorted into tabs */
+  function ready(){
+    var sec=document.getElementById('certificates'),sets=$('.certs',sec),names=$('h3.group',sec),bar=document.createElement('div'),h2=$('h2',sec)[0],head=document.createElement('div');
+    head.className='head';head.dataset.t='Certificates';h2.replaceWith(head);head.appendChild(h2);bar.className='tabs';
+    function pick(k){sets.forEach(function(s,i){s.hidden=k<sets.length&&i!==k;});$('button',bar).forEach(function(b,i){b.setAttribute('aria-pressed',i===k);});}
+    names.concat(null).forEach(function(g,i){var b=document.createElement('button');b.type='button';b.textContent=g?g.textContent+' ('+$('.cert',sets[i]).length+')':'Show all ('+$('.cert',sec).length+')';b.onclick=function(){pick(i);};bar.appendChild(b);});
+    head.after(bar);pick(1);
+  }
+  if($('.cert').length)ready();
+  else fetch('index (4).html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+    var s=new DOMParser().parseFromString(t,'text/html').getElementById('certificates');document.getElementById('certificates').replaceWith(document.adoptNode(s));ready();watch();
   }).catch(function(){document.getElementById('cert-note').textContent='The certificates could not load. Please refresh the page.';});
+  var v=document.getElementById('viewer'),big=document.getElementById('viewer-img');
+  document.addEventListener('click',function(e){var b=e.target.closest('.thumb');
+    if(b){var i=$('img',b)[0];big.src=i.src;big.alt=i.alt;document.getElementById('viewer-cap').textContent=$('strong',b.parentNode)[0].textContent;v.showModal();}
+    if(e.target===v||e.target.id==='viewer-close')v.close();});
+  $('.copy').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);});};});
 
-  /* click a certificate to enlarge it */
-  var d=document.getElementById('viewer'),big=document.getElementById('viewer-img');
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('.thumb');
-    if(b){var i=b.querySelector('img');big.src=i.src;big.alt=i.alt;document.getElementById('viewer-cap').textContent=b.parentNode.querySelector('strong').textContent;d.showModal();}
-    if(e.target===d||e.target.id==='viewer-close')d.close();
-  });
-
-  /* copy buttons */
-  document.querySelectorAll('.copy').forEach(function(b){
-    b.addEventListener('click',function(){navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);});});
-  });
-})();
-</script>
-<script>
-(function(){
-  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* moving network behind the name and photo */
-  function net(box){
-    var c=document.createElement('canvas'),x=c.getContext('2d'),W,H,pts=[],m={x:-999,y:-999},on=true,busy=false;
-    c.className='net';c.setAttribute('aria-hidden','true');box.appendChild(c);
-    function size(){
-      var d=Math.min(window.devicePixelRatio||1,2);W=c.offsetWidth;H=c.offsetHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-      var n=Math.max(16,Math.min(60,Math.round(W*H/2200)));pts=[];
-      while(n--)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});
-      draw();
-    }
-    function line(a,b,r,s){var d=Math.hypot(a.x-b.x,a.y-b.y);if(d<r){x.strokeStyle='rgba(255,255,255,'+s*(1-d/r)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
-    function draw(){
-      x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.45)';
-      pts.forEach(function(p,i){
-        for(var k=i+1;k<pts.length;k++)line(p,pts[k],95,.3);
-        line(p,m,130,.6);x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();
-      });
-    }
-    function step(){
-      if(!on||document.hidden){busy=false;return;}
-      pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;});
-      draw();requestAnimationFrame(step);
-    }
-    function go(){if(!calm&&!busy){busy=true;requestAnimationFrame(step);}}
-    var w0=0;
-    window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;size();}});
-    window.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;});
-    document.addEventListener('visibilitychange',go);
-    if(window.IntersectionObserver)new IntersectionObserver(function(e){on=e[e.length-1].isIntersecting;if(on)go();}).observe(c);
-    w0=window.innerWidth;size();go();
+  /* scrolling: progress bar, sliding outline titles, timeline, current menu item */
+  var nav=$('nav')[0],line2=$('#experience .body')[0],links=$('nav .links a'),busy=false,last=null;
+  function move(){busy=false;var max=root.scrollHeight-innerHeight,r=line2.getBoundingClientRect(),now=null,low=-1e9;
+    document.getElementById('bar').style.transform='scaleX('+(max>0?scrollY/max:0)+')';nav.classList.toggle('solid',scrollY>30);
+    line2.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.66-r.top)/r.height)));
+    if(!calm)$('.head').forEach(function(t){var y=t.getBoundingClientRect().top;if(y>-200&&y<innerHeight+200)t.style.setProperty('--gx',(y/innerHeight-.35)*90+'px');});
+    links.forEach(function(a){var t=document.querySelector(a.hash),y=t?t.getBoundingClientRect().top:1e9;if(y<170&&y>low){low=y;now=a;}});
+    if(scrollY>=max-4&&max>0)now=links[links.length-1];
+    if(now!==last){last=now;links.forEach(function(a){a.classList.toggle('on',a===now);});var box=now&&now.parentNode;if(box&&box.scrollWidth>box.clientWidth)box.scrollTo({left:now.offsetLeft-box.offsetLeft-30,behavior:calm?'auto':'smooth'});}
   }
-  net(document.querySelector('.title h1'));net(document.querySelector('.photo'));
+  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(move);}},{passive:true});addEventListener('resize',move);move();
 
-  /* timeline fills in as you scroll */
-  var secs=document.querySelectorAll('.main section'),wait=false;
-  function fill(){
-    wait=false;
-    secs.forEach(function(s){var r=s.getBoundingClientRect(),p=(window.innerHeight*.7-r.top)/r.height;s.style.setProperty('--p',Math.max(0,Math.min(1,p))*100+'%');});
+  /* things rise into place, and the numbers count up */
+  var io;
+  function count(el){var to=+el.textContent,t0;requestAnimationFrame(function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1300);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);});}
+  function watch(){if(calm||!window.IntersectionObserver)return;
+    io=io||new IntersectionObserver(function(l){var k=0;l.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);if(e.target.className==='num')return count(e.target);e.target.style.setProperty('--d',Math.min(k++,6)*80+'ms');e.target.classList.add('in');});});
+    root.classList.add('fx');
+    $('.what article,.nums,#experience .entry,.research li,.two .entry,.skills li,details.pds,.cert,.contact .row').forEach(function(e){if(!e.classList.contains('rise')){e.classList.add('rise');io.observe(e);}});
+    if(!watch.n){watch.n=1;$('.num').forEach(function(e){io.observe(e);});}
   }
-  function ask(){if(!wait){wait=true;requestAnimationFrame(fill);}}
-  window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);document.addEventListener('toggle',ask,true);fill();
-
-  /* items rise into place the first time you reach them */
-  if(calm||!window.IntersectionObserver)return;
-  var io=new IntersectionObserver(function(list){
-    var n=0;list.forEach(function(e){if(e.isIntersecting){e.target.style.transitionDelay=Math.min(n++,5)*70+'ms';e.target.classList.add('in');io.unobserve(e.target);}});
-  },{rootMargin:'0px 0px -5% 0px'});
-  document.documentElement.classList.add('fx');
-  document.querySelectorAll('.main .entry,.research li,.side section').forEach(function(el){el.classList.add('rise');io.observe(el);});
+  watch();
 })();
 </script>
 </body>
